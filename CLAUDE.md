@@ -1,0 +1,30 @@
+# Helpdesk App
+
+## Project
+- Helpdesk app for customers (ask questions, create and follow their own tickets) and support staff (handle all tickets, reply to customers).
+- Uses fake data only. Never add real customer data.
+- Stack: React, TypeScript, Vite, ESLint. Do not add other technologies without asking.
+
+## Commands
+- `pnpm dev`: start the development server
+- `pnpm build`: check types and build for production
+- `pnpm lint`: run ESLint
+- `pnpm preview`: preview the production build
+
+## Code style
+- Write all code in TypeScript. Do not use `any`.
+- Use union types instead of `enum`, e.g. `type TicketStatus = 'open' | 'closed'`.
+- Keep components small and give them clear, meaningful names.
+
+## Git
+- One branch and one pull request per issue.
+- Branch names: `feat/...`, `fix/...` or `chore/...`.
+- Pull request descriptions must include `Closes #<issue-number>`.
+
+## Security
+- Never put API keys or passwords in code, prompts or commits.
+
+## Workflow
+1. Make a plan before changing code.
+2. Run `pnpm lint` and `pnpm build` before saying the work is done.
+3. Ask me before every commit or push.
