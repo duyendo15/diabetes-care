@@ -3,7 +3,7 @@
 ## Project
 
 - Read `docs/PROJECT.md` before planning any feature.
-- The app is for diabetes patients. The AI must never diagnose or suggest medicine doses.nd support staff (handle all tickets, reply to customers).
+- The app is for diabetes patients. The AI must never diagnose or suggest medicine doses.
 - Uses fake data only. Never add real customer data.
 - Stack: React, TypeScript, Vite, ESLint. Do not add other technologies without asking.
 
@@ -19,6 +19,7 @@
 - Write all code in TypeScript. Do not use `any`.
 - Use union types instead of `enum`, e.g. `type TicketStatus = 'open' | 'closed'`.
 - Keep components small and give them clear, meaningful names.
+- In code, a patient is always `customer` (role) and `customerId`. Do not use `patient`.
 
 ## Git
 
