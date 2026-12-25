@@ -5,13 +5,15 @@
 - Read `docs/PROJECT.md` before planning any feature.
 - The app is for diabetes patients. The AI must never diagnose or suggest medicine doses.
 - Uses fake data only. Never add real customer data.
-- Stack: React, TypeScript, Vite, ESLint. Do not add other technologies without asking.
+- Stack: React, TypeScript, Vite, ESLint, Vitest. Do not add other technologies without asking.
 
 ## Commands
 
 - `pnpm dev`: start the development server
 - `pnpm build`: check types and build for production
 - `pnpm lint`: run ESLint
+- `pnpm type-check`: check types only
+- `pnpm test`: run unit tests with Vitest
 - `pnpm preview`: preview the production build
 
 ## Code style
@@ -34,5 +36,5 @@
 ## Workflow
 
 1. Make a plan before changing code.
-2. Run `pnpm lint` and `pnpm build` before saying the work is done.
+2. Run `pnpm lint`, `pnpm type-check`, `pnpm test` and `pnpm build` before saying the work is done.
 3. Ask me before every commit or push.

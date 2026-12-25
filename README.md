@@ -10,6 +10,7 @@ This is an internship practice project. It uses fake data only. AI features will
 - TypeScript
 - Vite
 - ESLint
+- Vitest
 
 ## Getting started
 
@@ -24,9 +25,11 @@ Then open http://localhost:5173 in your browser.
 
 ## Scripts
 
-| Command        | Description                                  |
-| -------------- | -------------------------------------------- |
-| `pnpm dev`     | Start the app for development                |
-| `pnpm build`   | Check types and build the app for production |
-| `pnpm lint`    | Check the code for problems                  |
-| `pnpm preview` | Preview the production build                 |
+| Command           | Description                                  |
+| ----------------- | -------------------------------------------- |
+| `pnpm dev`        | Start the app for development                |
+| `pnpm build`      | Check types and build the app for production |
+| `pnpm lint`       | Check the code for problems                  |
+| `pnpm type-check` | Check types without building the app         |
+| `pnpm test`       | Run the unit tests once                      |
+| `pnpm preview`    | Preview the production build                 |
