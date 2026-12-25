@@ -1,6 +1,6 @@
-# Helpdesk App
+# Diabetes Care
 
-A customer support app. Customers ask questions, create tickets and follow their own tickets. Support staff handle all tickets and reply to customers.
+A helpdesk for diabetes patients. Patients ask questions, create tickets and follow their own tickets. Nurses and doctors handle all tickets and reply to patients.
 
 This is an internship practice project. It uses fake data only. AI features will be added in later weeks.
 
