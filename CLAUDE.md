@@ -20,8 +20,7 @@ These rules must never be broken, in the UI, the API or the AI.
 
 ## Stack
 
-- Current: React, TypeScript, Vite, ESLint, Vitest.
-- Next: React Router (declarative mode), Tailwind CSS. Not installed yet.
+- Current: React, TypeScript, Vite, React Router (declarative mode), Tailwind CSS, ESLint, Vitest.
 - Ask me before adding any dependency.
 - When a dependency is added or removed, update this section in the same branch.
 

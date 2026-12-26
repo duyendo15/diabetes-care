@@ -9,6 +9,8 @@ This is an internship practice project. It uses fake data only. AI features will
 - React
 - TypeScript
 - Vite
+- React Router
+- Tailwind CSS
 - ESLint
 - Vitest
 
