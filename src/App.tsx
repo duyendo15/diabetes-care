@@ -1,5 +1,29 @@
+import { Navigate, Route, Routes } from 'react-router'
+import MainMenu from './components/MainMenu.tsx'
+import ArticleDetailPage from './pages/ArticleDetailPage.tsx'
+import ArticleListPage from './pages/ArticleListPage.tsx'
+import NewTicketPage from './pages/NewTicketPage.tsx'
+import NotFoundPage from './pages/NotFoundPage.tsx'
+import TicketDetailPage from './pages/TicketDetailPage.tsx'
+import TicketListPage from './pages/TicketListPage.tsx'
+
 function App() {
-  return <h1 className="p-6 text-3xl font-bold text-blue-700">Diabetes Care</h1>
+  return (
+    <>
+      <MainMenu />
+      <main className="p-6">
+        <Routes>
+          <Route path="/" element={<Navigate to="/tickets" replace />} />
+          <Route path="/tickets" element={<TicketListPage />} />
+          <Route path="/tickets/new" element={<NewTicketPage />} />
+          <Route path="/tickets/:ticketId" element={<TicketDetailPage />} />
+          <Route path="/articles" element={<ArticleListPage />} />
+          <Route path="/articles/:articleId" element={<ArticleDetailPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+    </>
+  )
 }
 
 export default App
