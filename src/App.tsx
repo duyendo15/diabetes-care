@@ -1,11 +1,15 @@
 import { Navigate, Route, Routes } from 'react-router'
 import MainMenu from './components/MainMenu.tsx'
+import { tickets } from './mocks/tickets'
+import { currentUser } from './mocks/users'
 import ArticleDetailPage from './pages/ArticleDetailPage.tsx'
 import ArticleListPage from './pages/ArticleListPage.tsx'
 import NewTicketPage from './pages/NewTicketPage.tsx'
 import NotFoundPage from './pages/NotFoundPage.tsx'
 import TicketDetailPage from './pages/TicketDetailPage.tsx'
 import TicketListPage from './pages/TicketListPage.tsx'
+
+const myTickets = tickets.filter((ticket) => ticket.customerId === currentUser.id)
 
 function App() {
   return (
@@ -14,7 +18,7 @@ function App() {
       <main className="p-6">
         <Routes>
           <Route path="/" element={<Navigate to="/tickets" replace />} />
-          <Route path="/tickets" element={<TicketListPage />} />
+          <Route path="/tickets" element={<TicketListPage tickets={myTickets} />} />
           <Route path="/tickets/new" element={<NewTicketPage />} />
           <Route path="/tickets/:ticketId" element={<TicketDetailPage />} />
           <Route path="/articles" element={<ArticleListPage />} />

@@ -21,3 +21,6 @@ export const users: User[] = [
     role: 'staff',
   },
 ];
+
+// Stands in for the signed-in user until login is built in Week 2.
+export const currentUser: User = users[0];
