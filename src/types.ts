@@ -29,6 +29,9 @@ export interface Ticket {
   createdAt: string;
 }
 
+/** The part of a ticket that the customer fills in. */
+export type NewTicket = Pick<Ticket, 'title' | 'category' | 'description'>;
+
 export interface Message {
   id: number;
   ticketId: number;
