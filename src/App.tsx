@@ -1,7 +1,8 @@
 import { Navigate, Route, Routes } from 'react-router'
 import MainMenu from './components/MainMenu.tsx'
+import { messages } from './mocks/messages'
 import { tickets } from './mocks/tickets'
-import { currentUser } from './mocks/users'
+import { currentUser, users } from './mocks/users'
 import ArticleDetailPage from './pages/ArticleDetailPage.tsx'
 import ArticleListPage from './pages/ArticleListPage.tsx'
 import NewTicketPage from './pages/NewTicketPage.tsx'
@@ -20,7 +21,10 @@ function App() {
           <Route path="/" element={<Navigate to="/tickets" replace />} />
           <Route path="/tickets" element={<TicketListPage tickets={myTickets} />} />
           <Route path="/tickets/new" element={<NewTicketPage />} />
-          <Route path="/tickets/:ticketId" element={<TicketDetailPage />} />
+          <Route
+            path="/tickets/:ticketId"
+            element={<TicketDetailPage tickets={myTickets} messages={messages} users={users} />}
+          />
           <Route path="/articles" element={<ArticleListPage />} />
           <Route path="/articles/:articleId" element={<ArticleDetailPage />} />
           <Route path="*" element={<NotFoundPage />} />
