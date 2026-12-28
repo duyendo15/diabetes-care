@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Navigate, Route, Routes, useNavigate } from 'react-router'
 import MainMenu from './components/MainMenu.tsx'
+import { articles } from './mocks/articles'
 import { messages } from './mocks/messages'
 import { tickets as mockTickets } from './mocks/tickets'
 import { currentUser, users } from './mocks/users'
@@ -42,8 +43,8 @@ function App() {
             path="/tickets/:ticketId"
             element={<TicketDetailPage tickets={myTickets} messages={messages} users={users} />}
           />
-          <Route path="/articles" element={<ArticleListPage />} />
-          <Route path="/articles/:articleId" element={<ArticleDetailPage />} />
+          <Route path="/articles" element={<ArticleListPage articles={articles} />} />
+          <Route path="/articles/:articleId" element={<ArticleDetailPage articles={articles} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
