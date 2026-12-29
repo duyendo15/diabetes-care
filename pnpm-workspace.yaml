@@ -1,0 +1,3 @@
+# tsx works without esbuild's install script, so do not run it.
+allowBuilds:
+  esbuild: false

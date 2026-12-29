@@ -20,13 +20,14 @@ These rules must never be broken, in the UI, the API or the AI.
 
 ## Stack
 
-- Current: React, TypeScript, Vite, React Router (declarative mode), Tailwind CSS, ESLint, Vitest.
+- Current: React, TypeScript, Vite, React Router (declarative mode), Tailwind CSS, Express, tsx, ESLint, Vitest.
 - Ask me before adding any dependency.
 - When a dependency is added or removed, update this section in the same branch.
 
 ## Commands
 
 - `pnpm dev`: start the development server
+- `pnpm dev:server`: start the API server
 - `pnpm lint`: run ESLint
 - `pnpm type-check`: check types only
 - `pnpm test`: run unit tests once with Vitest
