@@ -1,4 +1,4 @@
-import type { Message } from '../types';
+import type { Message } from '../types.ts';
 
 // Staff messages share general habits only: no diagnosis, no medicine doses.
 export const messages: Message[] = [

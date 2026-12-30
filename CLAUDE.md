@@ -21,7 +21,7 @@ These rules must never be broken, in the UI, the API or the AI.
 
 ## Stack
 
-- Current: React, TypeScript, Vite, React Router (declarative mode), Tailwind CSS, Express, tsx, ESLint, Vitest.
+- Current: React, TypeScript, Vite, React Router (declarative mode), Tailwind CSS, Express, SQLite (built-in `node:sqlite`), tsx, ESLint, Vitest.
 - Ask me before adding any dependency.
 - When a dependency is added or removed, update this section in the same branch.
 
@@ -29,6 +29,7 @@ These rules must never be broken, in the UI, the API or the AI.
 
 - `pnpm dev`: start the development server
 - `pnpm dev:server`: start the API server
+- `pnpm db:seed`: create the SQLite database and add the mock data
 - `pnpm lint`: run ESLint
 - `pnpm type-check`: check types only
 - `pnpm test`: run unit tests once with Vitest

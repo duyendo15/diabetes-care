@@ -1,4 +1,4 @@
-import type { KbArticle } from '../types';
+import type { KbArticle } from '../types.ts';
 
 // Short Vietnamese summaries of public CDC pages (checked on 2026-12-25).
 export const articles: KbArticle[] = [
