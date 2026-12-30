@@ -6,7 +6,8 @@ A helpdesk web app for diabetes patients. Customers ask questions and create tic
 
 - Read `docs/PROJECT.md` before planning any feature.
 - Work only on the current issue. Do not build features from later milestones.
-- If an issue, `docs/PROJECT.md` and this file disagree, stop and ask me.
+- Read `PROGRESS.md`, if it exists, to see the current state and past decisions.
+- If an issue, `docs/PROJECT.md`, `docs/TRAINING_PLAN.md` (if it exists) and this file disagree, stop and ask me, unless `docs/PROJECT.md` already records the decision.
 
 ## Business rules
 
@@ -54,6 +55,6 @@ These rules must never be broken, in the UI, the API or the AI.
 2. **Branch:** use one branch per issue, named `feat/...`, `fix/...` or `chore/...`.
 3. **Code:** make the smallest change that solves the issue. Do not refactor unrelated code.
 4. **Verify:** run `pnpm lint`, `pnpm type-check`, `pnpm test` and `pnpm build`. If one fails, fix the cause. Never skip or delete a test to make it pass.
-5. **Explain:** tell me what changed, why, and the results of the checks. If a check was not run, say so.
+5. **Explain:** tell me what changed, why, and the results of the checks. If a check was not run, say so. I am learning: explain new concepts in simple Vietnamese, then ask me one question about the change.
 6. **Commit and push:** ask me before every commit and every push.
 7. **Pull request:** open one per issue, with `Closes #<issue-number>` in the description.
