@@ -39,13 +39,13 @@
 | Authentication | Đăng ký, đăng nhập, đăng xuất theo vai trò bệnh nhân hoặc nhân viên |
 | Article Library | Bài viết về ăn uống, vận động, cách đo đường huyết và chăm sóc bàn chân |
 | AI Chat | Trả lời theo bài viết, hiện thẻ bài nguồn, đề nghị tạo phiếu khi không có bài phù hợp |
-| Handover to Staff | Câu hỏi về liều thuốc hoặc chẩn đoán luôn chuyển cho nhân viên, sau khi bệnh nhân xác nhận |
-| Ticket Management | Tạo phiếu bằng form hoặc trong khung chat, theo dõi trạng thái, trao đổi tin nhắn |
+| Handover to Staff | Câu hỏi về liều thuốc hoặc chẩn đoán luôn chuyển cho nhân viên, sau khi bệnh nhân xác nhận. Thay cho yêu cầu hoàn tiền trong Training Plan (mentor đồng ý ngày 30/12/2026) |
+| Ticket Management | Tạo phiếu bằng form hoặc trong khung chat, theo dõi trạng thái, trao đổi tin nhắn. Chỉ nhân viên được đổi trạng thái phiếu |
 | Search & Filter | Tìm phiếu và lọc theo trạng thái |
 | AI Staff Support | Phân loại phiếu, xếp mức ưu tiên, tìm bài liên quan và soạn nháp trả lời |
 | Staff Review | Nhân viên sửa, duyệt hoặc từ chối bản nháp trước khi gửi |
 
-**Hai tính năng thêm**, chốt với mentor vào đầu Tuần 7:
+**Hai tính năng thêm** (đề xuất, chờ mentor xác nhận), chốt vào đầu Tuần 7:
 
 | Tính năng | Mô tả |
 | --- | --- |
@@ -92,23 +92,28 @@ Các mốc theo kế hoạch thực tập. Từ Tuần 7, mỗi sprint (chặng 
 
 | Thời gian | Kết quả của dự án |
 | --- | --- |
-| Tuần 1 | Giao diện phiếu và bài viết chạy với dữ liệu giả |
-| Tuần 2 | API, cơ sở dữ liệu, đăng ký và đăng nhập |
-| Tuần 3 đến 4 | AI chat cho bệnh nhân, tạo phiếu sau khi xác nhận, chuyển câu hỏi về liều thuốc và chẩn đoán cho nhân viên, cảnh báo tối thiểu (gặp dấu hiệu nguy hiểm thì hiện hướng dẫn gọi 115), tự động deploy |
-| Tuần 5 đến 6 | Phân loại phiếu, AI soạn nháp, màn hình duyệt cho nhân viên |
-| Sprint 1 (từ Tuần 7) | Chốt và mô tả hai tính năng thêm, xử lý các trường hợp đặc biệt |
-| Sprint 2 | Cảnh báo dấu hiệu nguy hiểm, bản đầy đủ: kiểm tra cả chỉ số đường huyết và có nút tạo phiếu khẩn |
-| Sprint 3 | Nhật ký sức khỏe |
-| Sprint 4 | Đo chất lượng AI và thử các câu lừa AI làm sai quy tắc |
-| Sprint 5 | Kiểm thử trọn luồng bằng Playwright |
+| Tuần 1 | Giao diện phiếu và bài viết chạy với dữ liệu giả. CI chạy trên mọi pull request |
+| Tuần 2 | API, cơ sở dữ liệu, đăng ký và đăng nhập. Giao diện đọc từ API. Bệnh nhân chỉ thấy phiếu của mình, chỉ nhân viên được đổi trạng thái phiếu. API test chạy trong CI |
+| Tuần 3 đến 4 | AI chat tìm bài viết bằng RAG, hiện thẻ bài viết và nhớ hội thoại. Tạo phiếu sau khi bệnh nhân xác nhận. Chuyển câu hỏi về liều thuốc và chẩn đoán cho nhân viên. Công cụ của AI giới hạn theo vai trò. Cảnh báo tối thiểu: gặp dấu hiệu nguy hiểm thì hiện hướng dẫn gọi 115 (chờ mentor xác nhận). Tự động deploy |
+| Tuần 5 đến 6 | Phân loại phiếu và mức ưu tiên, AI soạn nháp, màn hình duyệt cho nhân viên. Phiếu chờ duyệt không mất khi server khởi động lại. API nhân viên có test. So sánh LangChain, LangGraph và Mastra |
+| Sprint 1 (từ Tuần 7) | Chốt và mô tả hai tính năng thêm. Xử lý khi không có bài phù hợp, câu hỏi lạc đề, thiếu thông tin. Trạng thái đang tải, trống và lỗi |
+| Sprint 2 | Cảnh báo dấu hiệu nguy hiểm, bản đầy đủ: kiểm tra cả chỉ số đường huyết và có nút tạo phiếu khẩn. Có test và eval case |
+| Sprint 3 | Nhật ký sức khỏe. Có test và eval case |
+| Sprint 4 | Đo chất lượng AI, ghi tỷ lệ đạt trước và sau khi sửa. Thử các câu lừa AI làm sai quy tắc |
+| Sprint 5 | Kiểm thử trọn luồng bằng Playwright, chạy trong CI |
 | Sprint cuối | Sửa lỗi, hoàn thiện README và demo |
 
 ### Sản phẩm bàn giao
 
-- Source code trên GitHub.
-- README có sơ đồ kiến trúc, hướng dẫn cài đặt và sử dụng.
-- Ứng dụng web hoàn chỉnh, đã deploy lên mạng.
-- Bộ kiểm thử tự động và bộ đo chất lượng AI chạy bằng một lệnh.
+- Source code trên GitHub, sinh viên giải thích được mọi file.
+- README có sơ đồ kiến trúc, hướng dẫn cài đặt, cách sử dụng và tỷ lệ đạt của bộ đo AI.
+- Ứng dụng web đã deploy, chạy trọn vẹn ba kịch bản:
+  1. Bệnh nhân hỏi cách đo đường huyết. AI trả lời và hiện thẻ bài viết.
+  2. Bệnh nhân hỏi điều không có trong thư viện. AI đề nghị tạo phiếu, bệnh nhân xác nhận, phiếu hiện trong danh sách.
+  3. Nhân viên mở phiếu đã phân loại, sửa và duyệt bản nháp. Bệnh nhân thấy câu trả lời.
+- Unit, API và end-to-end test đều qua trong CI.
+- Bộ đo chất lượng AI chạy bằng một lệnh.
+- Hai tính năng thêm, mỗi tính năng có test và eval case.
 - Tài liệu mô tả dự án và buổi demo cuối.
 
 ## 8. Expected Outcome – Kết quả mong đợi
