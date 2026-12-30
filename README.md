@@ -11,6 +11,7 @@ This is an internship practice project. It uses fake data only. AI features will
 - Vite
 - React Router
 - Express
+- SQLite
 - Tailwind CSS
 - ESLint
 - Vitest
@@ -24,11 +25,14 @@ pnpm install
 pnpm dev
 ```
 
-In a second terminal, start the API server:
+In a second terminal, create the database with fake data, then start the API server:
 
 ```bash
+pnpm db:seed
 pnpm dev:server
 ```
+
+You can run `pnpm db:seed` again. It does not create duplicates.
 
 Then open http://localhost:5173 in your browser. To check the API, open http://localhost:5173/api/health.
 
@@ -40,6 +44,7 @@ The API server uses port 3000. To change it, copy `.env.example` to `.env` and e
 | ----------------- | -------------------------------------------- |
 | `pnpm dev`        | Start the app for development                |
 | `pnpm dev:server` | Start the API server for development        |
+| `pnpm db:seed`    | Create the database and add the fake data    |
 | `pnpm build`      | Check types and build the app for production |
 | `pnpm lint`       | Check the code for problems                  |
 | `pnpm type-check` | Check types without building the app         |

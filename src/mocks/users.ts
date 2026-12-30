@@ -1,4 +1,4 @@
-import type { User } from '../types';
+import type { User } from '../types.ts';
 
 // Fake people only. Never add real customer data.
 export const users: User[] = [
