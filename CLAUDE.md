@@ -21,7 +21,7 @@ These rules must never be broken, in the UI, the API or the AI.
 
 ## Stack
 
-- Current: React, TypeScript, Vite, React Router (declarative mode), Tailwind CSS, Express, SQLite (built-in `node:sqlite`), tsx, ESLint, Vitest.
+- Current: React, TypeScript, Vite, React Router (declarative mode), Tailwind CSS, Express, SQLite (built-in `node:sqlite`), Zod, tsx, ESLint, Vitest.
 - Ask me before adding any dependency.
 - When a dependency is added or removed, update this section in the same branch.
 

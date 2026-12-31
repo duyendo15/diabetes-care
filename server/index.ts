@@ -1,6 +1,8 @@
 import express, { type ErrorRequestHandler } from 'express';
+import { z } from 'zod';
 import { currentUser } from '../src/mocks/users.ts';
 import { openDatabase } from './database.ts';
+import { newMessageSchema, newTicketSchema } from './schemas.ts';
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -11,7 +13,7 @@ app.use(express.json());
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
-
+// API 1: danh sách bài viết
 app.get('/api/kb', (_req, res) => {
   res.json(db.prepare('SELECT * FROM articles ORDER BY id').all());
 });
@@ -64,6 +66,76 @@ app.get('/api/tickets/:id', (req, res) => {
     .all(ticket.id);
 
   res.json({ ...ticket, messages });
+});
+
+app.post('/api/tickets', (req, res) => {
+  // req.body is undefined when the request has no JSON body.
+  const result = newTicketSchema.safeParse(req.body ?? {});
+
+  if (!result.success) {
+    res.status(400).json({
+      error: 'Dữ liệu chưa hợp lệ',
+      fields: z.flattenError(result.error).fieldErrors,
+    });
+    return;
+  }
+
+  const { title, description, category } = result.data;
+  const ticket = db
+    .prepare(
+      `
+      INSERT INTO tickets (title, description, status, category, customerId, createdAt)
+      VALUES (?, ?, 'open', ?, ?, ?)
+      RETURNING *
+    `,
+    )
+    .get(
+      title,
+      description,
+      category,
+      currentUser.id,
+      new Date().toISOString(),
+    );
+
+  res.status(201).json(ticket);
+});
+
+app.post('/api/tickets/:id/messages', (req, res) => {
+  const ticket = db
+    .prepare('SELECT id FROM tickets WHERE id = ? AND customerId = ?')
+    .get(req.params.id, currentUser.id);
+
+  if (!ticket) {
+    res.status(404).json({ error: 'Không tìm thấy câu hỏi' });
+    return;
+  }
+
+  const result = newMessageSchema.safeParse(req.body ?? {});
+
+  if (!result.success) {
+    res.status(400).json({
+      error: 'Dữ liệu chưa hợp lệ',
+      fields: z.flattenError(result.error).fieldErrors,
+    });
+    return;
+  }
+
+  const message = db
+    .prepare(
+      `
+      INSERT INTO messages (ticketId, senderId, content, createdAt)
+      VALUES (?, ?, ?, ?)
+      RETURNING *
+    `,
+    )
+    .get(
+      ticket.id,
+      currentUser.id,
+      result.data.content,
+      new Date().toISOString(),
+    );
+
+  res.status(201).json({ ...message, senderName: currentUser.name });
 });
 
 // Express knows this is an error handler because it has four parameters. Keep it after all routes.
