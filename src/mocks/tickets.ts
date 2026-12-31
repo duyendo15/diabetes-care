@@ -51,4 +51,14 @@ export const tickets: Ticket[] = [
     customerId: 2,
     createdAt: '2026-12-25T10:20:00+07:00',
   },
+  {
+    id: 6,
+    title: 'Nên mang gì khi đi khám định kỳ?',
+    description:
+      'Tuần sau tôi đi khám định kỳ. Tôi nên chuẩn bị và mang theo những gì?',
+    status: 'open',
+    category: 'other',
+    customerId: 1,
+    createdAt: '2026-12-26T09:00:00+07:00',
+  },
 ];
